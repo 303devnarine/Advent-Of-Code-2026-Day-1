@@ -1,21 +1,41 @@
+import java.io.File
+
 fun main() {
-    fun part1(input: List<String>): Int {
-        return input.size
+    // take in list of data values
+    val inputFile = File("src/input.txt")
+
+    // create hashmap to track all values
+    var hashmap = hashMapOf<Int, Int>()
+
+    for (elem in inputFile.readLines()) {
+        hashmap[elem.toInt()] = if (hashmap.containsKey(elem.toInt())) {
+            hashmap[elem.toInt()]!!.plus(1)
+        } else {
+            1
+        }
     }
 
-    fun part2(input: List<String>): Int {
-        return input.size
+    var mostCommonValues = arrayOf(0, 0, 0)
+    var mostCommon: Array<Int> = arrayOf(0, 0, 0)
+
+    for (key in hashmap.keys) {
+        hashmap[key]?.let { if (it > mostCommonValues[0]) {
+                                mostCommonValues[0] = it
+                                mostCommon[0] = key
+                      } else if (it > mostCommonValues[1]) {
+                                mostCommonValues[1] = it
+                                mostCommon[1] = key
+                      } else if (it > mostCommonValues[2]) {
+                                mostCommonValues[2] = it
+                                mostCommon[2] = key
+                      }
+        }
     }
 
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
+    println(hashmap.values)
+    println(mostCommonValues.contentToString())
+    println(mostCommon.contentToString())
 
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
+    println(mostCommon[0] * mostCommon[1] * mostCommon[2])
 
-    // Read the input from the `src/Day01.txt` file.
-    val input = readInput("Day01")
-    part1(input).println()
-    part2(input).println()
 }
